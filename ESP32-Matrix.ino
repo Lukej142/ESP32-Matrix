@@ -60,7 +60,7 @@
 //#define R2_PIN  14  // library default for the esp32, unchanged
 //#define G2_PIN  12  // library default for the esp32, unchanged
 //#define B2_PIN  13  // library default for the esp32, unchanged
-//#define D_PIN   17  // library default for the esp32, unchanged
+#define D_PIN   17  // library default for the esp32, unchanged
 //#define E_PIN   -1 // IMPORTANT: Change to a valid pin if using a 64x64px panel.
             
 //#define LAT_PIN 4  // library default for the esp32, unchanged
@@ -72,7 +72,7 @@
  **************************************************************/
 #define PANEL_RES_X 64      // Number of pixels wide of each INDIVIDUAL panel module. 
 #define PANEL_RES_Y 32     // Number of pixels tall of each INDIVIDUAL panel module.
-#define PANEL_CHAIN 1      // Total number of panels chained one to another
+#define PANEL_CHAIN 2      // Total number of panels chained one to another
 
 /**************************************************************/
 
@@ -171,10 +171,14 @@ void setup()
     mxconfig.gpio.a = A_PIN;
     mxconfig.gpio.b = B_PIN;
     mxconfig.gpio.c = C_PIN;
- //   mxconfig.gpio.d = D_PIN;    
+    mxconfig.gpio.d = D_PIN;    
+    mxconfig.double_buff = false;
 
-    //mxconfig.clkphase = false;
-    //mxconfig.driver = HUB75_I2S_CFG::FM6126A;
+    mxconfig.setPixelColorDepthBits(6);
+    mxconfig.clkphase = false;
+    mxconfig.latch_blanking = 3;
+    mxconfig.i2sspeed = (HUB75_I2S_CFG::clk_speed) 4000000;  // 4 MHz
+	  mxconfig.driver = HUB75_I2S_CFG::ICN2038S;
 
     // Display Setup
     dma_display = new MatrixPanel_I2S_DMA(mxconfig);
@@ -183,7 +187,7 @@ void setup()
     if( not dma_display->begin() )
         Serial.println("****** !KABOOM! HUB75 memory allocation failed ***********");
  
-    dma_display->setBrightness8(128); //0-255
+    dma_display->setBrightness8(64); //0-255
     dma_display->clearScreen();
 
 
